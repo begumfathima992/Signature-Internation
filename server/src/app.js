@@ -9,6 +9,7 @@ import { auditLogsRouter } from './routes/admin-audit-logs.js';
 import { categoriesRouter } from './routes/admin-categories.js';
 import { adminContactRouter, publicContactRouter } from './routes/contact-details.js';
 import { authRouter } from './routes/auth.js';
+import { contactFormRouter } from './routes/contact-form.js';
 import { publicServicesRouter } from './routes/public-services.js';
 
 export function createApp(config) {
@@ -31,6 +32,7 @@ export function createApp(config) {
   app.use('/api/auth', authRouter(config));
   app.use('/api/services', publicServicesRouter());
   app.use('/api/contact-details', publicContactRouter());
+  app.use('/api/contact', contactFormRouter(config));
 
   const admin = express.Router();
   admin.use(requireAdmin(config));

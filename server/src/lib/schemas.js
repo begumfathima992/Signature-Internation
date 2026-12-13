@@ -51,6 +51,26 @@ const token = z.string().trim().min(20, 'This link is not valid.').max(100, 'Thi
 
 export const inviteInput = z.object({ name, email });
 
+// The website's contact form. Field names match frontend/src/components/ContactForm.jsx.
+export const contactFormInput = z.object({
+  name: z.string().trim().min(1, 'Please enter your full name.').max(100, 'Use 100 characters or fewer.'),
+  email,
+  phone: z
+    .string()
+    .trim()
+    .regex(/^\+?[\d\s()-]{6,30}$/, 'Please enter a valid contact number.'),
+  service: z.string().trim().min(1, 'Please choose a service.').max(120),
+  topic: z.string().trim().max(120).optional(),
+  message: z
+    .string()
+    .trim()
+    .min(10, 'Please write at least 10 characters.')
+    .max(2000, 'Use 2,000 characters or fewer.'),
+  consent: z.literal(true, 'Please confirm you agree to be contacted.'),
+  // Honeypot: hidden from real visitors, so anything in it means a bot.
+  website: z.string().max(200).optional(),
+});
+
 const shortText = (label, max) =>
   z.string().trim().min(1, `Please enter ${label}.`).max(max, `Keep it under ${max} characters.`);
 

@@ -20,6 +20,14 @@ services:
         value: 1
       - key: MAX_ADMINS
         value: 2
+      - key: BREVO_API_KEY
+        sync: false
+      - key: CONTACT_TO_EMAIL
+        value: connect@signatureintlservices.com
+      - key: CONTACT_FROM_EMAIL
+        value: connect@signatureintlservices.com
+      - key: CONTACT_FROM_NAME
+        value: Signature International Services
       - key: DATABASE_URL
         sync: false
       - key: JWT_SECRET

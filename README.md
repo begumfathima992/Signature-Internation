@@ -91,12 +91,12 @@ These `ADMIN…` values are only used once, to create the first account. After t
 
 ### Website (`frontend/.env`, or the Render dashboard)
 
-| Variable          | Purpose                                                                                    |
-| ----------------- | ------------------------------------------------------------------------------------------ |
-| `VITE_SERVER_URL` | Leave empty: the website reaches the API through its own `/api` address.                   |
-| `VITE_SITE_URL`   | Live site address, used for `sitemap.xml`, `robots.txt` and Open Graph tags.               |
-| `VITE_API_URL`    | Contact form backend. Still empty: the form has no backend yet and only simulates sending. |
-| `VITE_ENABLE_MAP` | `true` shows the Google Maps embed on the contact page.                                    |
+| Variable          | Purpose                                                                                  |
+| ----------------- | ---------------------------------------------------------------------------------------- |
+| `VITE_SERVER_URL` | Leave empty: the website reaches the API through its own `/api` address.                 |
+| `VITE_SITE_URL`   | Live site address, used for `sitemap.xml`, `robots.txt` and Open Graph tags.             |
+| `VITE_API_URL`    | Where the contact form posts. Leave empty to use the website's own `/api` (recommended). |
+| `VITE_ENABLE_MAP` | `true` shows the Google Maps embed on the contact page.                                  |
 
 Never commit `.env` files. Only the `.env.example` files, which hold placeholders, are in git.
 
@@ -106,6 +106,15 @@ The email, phone, WhatsApp number, address and opening hours are edited in the a
 They appear on the Contact page, in the footer, in the mobile menu, on the map card and in the privacy policy. The seed
 loads the starting values from `server/prisma/contact-data.json`; until an admin saves new ones, or if the API is down,
 the website uses the values in `frontend/src/data/company.js`.
+
+## Contact form email
+
+The contact form posts to `POST /api/contact` (`server/src/routes/contact-form.js`). The server checks the fields,
+limits each visitor to 5 messages an hour, ignores bots that fill the hidden "website" field, and emails the enquiry
+through Brevo's HTTP API to `CONTACT_TO_EMAIL`, from `CONTACT_FROM_NAME <CONTACT_FROM_EMAIL>`, with reply-to set to the
+visitor. Set `BREVO_API_KEY` in Render; the sender address must be verified in Brevo. Without a key, development only
+logs the email (a dry run) and the live site asks visitors to email the company instead. Brevo errors are logged as
+`[contact] Sending through Brevo failed: …`.
 
 ## How the services data works
 

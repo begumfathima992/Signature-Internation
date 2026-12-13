@@ -5,7 +5,8 @@ import { useContactDetails } from '../context/contact.js';
 import { useServices } from '../context/services.js';
 import Icon from './Icon.jsx';
 
-const API_URL = import.meta.env.VITE_API_URL;
+// Empty means the same site: /api is passed to the backend (Render rewrite, or the Vite proxy locally).
+const API_URL = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
 const MESSAGE_MAX = 2000;
 const TIMEOUT_MS = 10000;
 
@@ -35,12 +36,6 @@ function fullPhoneNumber(country, number) {
 }
 
 async function submitContact(payload) {
-  // Mock mode: no backend configured yet, so simulate a successful send.
-  if (!API_URL) {
-    await new Promise((resolve) => setTimeout(resolve, 1000));
-    return { success: true };
-  }
-
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
   try {
@@ -51,8 +46,8 @@ async function submitContact(payload) {
       signal: controller.signal,
     });
     const data = await response.json().catch(() => ({}));
-    if (!response.ok || !data.success) return { success: false, message: data.message };
-    return data;
+    if (!response.ok || !data.ok) return { success: false, message: data.message };
+    return { success: true };
   } catch (error) {
     if (error.name === 'AbortError') {
       return { success: false, message: 'The request took too long to respond.' };
