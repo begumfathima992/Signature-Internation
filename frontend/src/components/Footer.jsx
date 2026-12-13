@@ -22,12 +22,13 @@ export default function Footer() {
   return (
     <footer className="site-footer">
       {pathname !== '/contact' && (
-        <section className="contact-strip" aria-labelledby="contact-strip-title">
+        <section className="contact-strip" aria-label="Contact us">
           <div className="container contact-strip__inner">
-            <div>
-              <h2 id="contact-strip-title">Get in touch</h2>
-              <p>Tell us what you need and we will reply within one working day.</p>
-            </div>
+            <p className={`contact-strip__text${hideUntilLoaded}`}>
+              If you would like to avail any of our services or discuss anything regarding your requirements, please
+              call us on <a href={`tel:${contact.phoneHref}`}>our contact number</a> or email us at{' '}
+              <a href={`mailto:${contact.email}`}>{contact.email}</a>.
+            </p>
             <div className="contact-strip__actions">
               <a className={`contact-strip__link${hideUntilLoaded}`} href={`tel:${contact.phoneHref}`}>
                 <Icon name="phone" size={18} /> {contact.phone}

@@ -2289,13 +2289,17 @@ address {
   padding-bottom: var(--space-5);
 }
 
-.contact-strip h2 {
-  margin-bottom: var(--space-half);
-  font-size: var(--text-2xl);
+.contact-strip__text {
+  flex: 1 1 420px;
+  max-width: 720px;
+  margin: 0;
+  font-size: var(--text-lg);
+  line-height: 1.6;
 }
 
-.contact-strip p {
-  margin: 0;
+.contact-strip__text a {
+  font-weight: 600;
+  overflow-wrap: anywhere;
 }
 
 .contact-strip__actions {
